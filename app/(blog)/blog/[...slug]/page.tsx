@@ -1,8 +1,9 @@
 // import '@/styles/mdx.css';
+import '../../../../styles/mdx.css';
+
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 
-import '../../../../styles/mdx.css';
 
 import { siteConfig } from '@/config/site';
 import { Separator } from '@/components/ui/separator';

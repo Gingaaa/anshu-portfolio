@@ -1,0 +1,103 @@
+---
+title: "PDF Rizz"
+description: "A client-side HTML-to-PDF library with reusable document templates and intelligent multi-page layout handling."
+date: "2026-11-02"
+status: "Ongoing"
+tech: ["JavaScript", "TypeScript", "HTML", "CSS", "PDF Generation", "npm"]
+featured: true
+readingTime: 5
+links:
+  - name: "Source Repository"
+    url: "https://github.com/Gingaaa/pdf-rizz"
+    type: "github"
+---
+
+## Overview
+
+**PDF Rizz** is a client-side HTML-to-PDF generation library designed for web applications that need polished, structured documents. It provides isolated document templates for common business documents such as invoices, estimates, and receipts, without requiring temporary print layouts to be rendered in the visible application UI.
+
+The library focuses on reliable multi-page output, predictable document styling, and a developer-friendly API.
+
+## Headless Document Templates
+
+A document can be defined in its own template file using `createDocumentTemplate`. Each template describes its page layout, isolated styles, header, footer, and body generator.
+
+Templates receive typed data and generate a document without requiring a visible DOM element. This makes it possible to keep invoice, estimate, and receipt layouts separate from the application's regular UI.
+
+## Key Features
+
+### Intelligent Page-Break Handling
+
+The layout engine handles content across page boundaries and supports selectors that should avoid being split, such as table rows and cards. This helps prevent broken table rows and awkward cuts through important content.
+
+### Declarative Headers and Footers
+
+Templates can define HTML-based headers and footers, choose whether they appear on the first page, and render dynamic page counters using the page context.
+
+### Isolated Document Styling
+
+Each template can define its own CSS, page format, orientation, and margins. These styles are scoped to the generated document rather than being applied to the host application.
+
+### Watermarks and Export Options
+
+The project supports watermark overlays and multiple output workflows, including saving a PDF, opening it in a new tab, printing, or retrieving a Blob.
+
+## Built-In Templates
+
+PDF Rizz includes ready-to-use templates such as:
+
+- `ModernInvoiceTemplate` — invoice layout with a ledger table, subtotal, tax calculation, and payment notes.
+- `ModernEstimateTemplate` — quotation layout with hourly breakdowns, validity dates, and terms and conditions.
+
+Custom templates can be created for application-specific document types.
+
+## Usage
+
+Install the package:
+
+```bash
+npm install pdf-rizz
+```
+
+Render a built-in template:
+
+```typescript
+import { ModernInvoiceTemplate } from "pdf-rizz";
+
+const result = await ModernInvoiceTemplate.render(invoiceData);
+await result.save("invoice.pdf");
+```
+
+Or define a custom template and render it from application data:
+
+```typescript
+const result = await MyInvoiceTemplate.render(invoiceData);
+await result.openInNewTab();
+```
+
+For existing page content, the library also provides a DOM-based `generatePDF` alternative:
+
+```typescript
+import { generatePDF } from "pdf-rizz";
+
+const result = await generatePDF("#invoice", {
+  filename: "invoice.pdf",
+  format: "a4",
+  breakOptions: {
+    avoidBreakSelector: [".card", "tr"],
+  },
+});
+
+await result.save();
+```
+
+## Project Structure and Demos
+
+The repository includes two example workflows:
+
+- **Headless Template Studio Demo** — generates invoices and estimates from data without rendering them into the visible page.
+- **DOM Playground Demo** — demonstrates PDF generation from existing DOM content.
+
+## Project Highlights
+
+PDF Rizz packages document generation into reusable templates and a straightforward rendering API. Its emphasis on isolated styles, dynamic page furniture, and careful page-break handling makes it suitable for web applications that generate structured business documents on the client side.

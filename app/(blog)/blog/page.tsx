@@ -6,7 +6,7 @@ import { TagFilter } from '@/components/blog/tag-filter';
 import { siteConfig } from '@/config/site';
 
 export const metadata: Metadata = {
-  title: 'Blog',
+  title: 'Projects',
   description: `${siteConfig.name}'s blog`,
 };
 

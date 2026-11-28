@@ -1,0 +1,110 @@
+---
+title: "LidCommit"
+description: "An AI-powered desktop utility that automatically commits and pushes changes when you close your laptop lid."
+date: "2026-08-15"
+status: "Ongoing"
+tech: ["Rust", "Git", "Google Gemini", "OpenAI", "Ollama", "Desktop Development"]
+featured: true
+readingTime: 5
+links:
+  - name: "Project Repository"
+    url: "https://github.com/Gingaaa/lid-commit"
+    type: "github"
+---
+
+## Overview
+
+**LidCommit** is a cross-platform desktop application that helps prevent unfinished work from being left behind. It runs quietly in the background, detects when the laptop lid closes, identifies Git repositories associated with currently active IDE workspaces, and safely commits and pushes pending changes.
+
+The idea is simple: close your laptop, let LidCommit take care of syncing your work, and continue on another device with a regular `git pull`.
+
+## How It Works
+
+LidCommit connects operating-system power events with IDE detection and Git automation:
+
+1. **Detect the lid-close event** using native operating-system power notifications rather than continuous CPU polling.
+2. **Identify active workspaces** by scanning supported IDE processes and their Git roots.
+3. **Inspect repository changes** and evaluate safety conditions before staging or committing.
+4. **Generate a commit message** from the Git diff using the configured AI provider, then commit and push to the remote branch.
+
+## Key Features
+
+### AI-Powered Commit Messages
+
+LidCommit can generate contextual commit messages by analyzing repository diffs with:
+
+- **Google Gemini**
+- **OpenAI**
+- **Ollama** for local, offline model execution
+
+If an AI provider is not configured or unavailable, LidCommit falls back to a timestamp-based message such as `[LidCommit] auto-save at YYYY-MM-DD HH:MM`.
+
+### IDE-Aware Workspace Detection
+
+The application focuses on repositories associated with active IDE windows instead of scanning every historical project folder. It supports VS Code, Antigravity, Cursor, Windsurf, JetBrains IDEs, and other running processes where a Git root can be identified.
+
+### Desktop Dashboard and System Tray
+
+The native dashboard provides visibility and control over the background service:
+
+- View detected projects and whether they contain uncommitted changes.
+- Pause or resume automatic commits for individual repositories.
+- Use **Commit This** for a single project or **Sync Now** for all eligible projects.
+- Pause or resume the daemon globally.
+- Review recent activity, commit timestamps, and file counts.
+- Configure AI providers and synchronization preferences.
+
+### Safety-First Git Automation
+
+LidCommit skips repositories when they are paused, clean, missing a remote, or contain merge conflicts. It also avoids committing when the changed-file count exceeds the configured safety threshold or paths match user-defined exclusions.
+
+## Architecture
+
+The application is organized into focused modules:
+
+- `main.rs` — daemon entry point, event loop, and manual sync dispatch.
+- `gui.rs` and `dashboard.html` — desktop dashboard, system tray, and UI communication.
+- `config.rs` — configuration parsing and serialization.
+- `lid_monitor/` — native lid-switch and sleep-event listeners for Windows, macOS, and Linux.
+- `ide_scanner/` — active IDE and workspace detection.
+- `git/` — diff inspection, staging, committing, and pushing.
+- `ai/` — commit-message generation through Gemini, OpenAI, and Ollama.
+- `notifier.rs` — system notifications and resume summaries.
+
+## Build from Source
+
+The project requires Rust 1.75 or later.
+
+```bash
+git clone https://github.com/Gingaaa/lid-commit.git
+cd lid-commit
+cargo build --release
+```
+
+Run the desktop application:
+
+```bash
+./target/release/lid-commit
+```
+
+## Configuration
+
+AI providers can be configured through the dashboard or environment variables. For example, on Windows PowerShell:
+
+```powershell
+[System.Environment]::SetEnvironmentVariable(
+  "GEMINI_API_KEY",
+  "your_gemini_key_here",
+  "User"
+)
+```
+
+The application also supports configuration through `config.toml`, including provider selection, push settings, commit-message preferences, and excluded paths.
+
+## Platforms and Distribution
+
+LidCommit supports Windows, macOS, and Linux. The project provides pre-built platform packages, including a Windows setup installer and standalone archives for supported macOS and Linux architectures.
+
+## Project Highlights
+
+LidCommit brings together native operating-system event handling, process/workspace discovery, AI-assisted developer workflows, and guarded Git operations in one background desktop application. Its goal is to make cross-device development handoffs easier without sacrificing repository safety.

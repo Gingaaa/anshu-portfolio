@@ -1,18 +1,19 @@
 // import '@/styles/mdx.css';
+import '../../../../styles/mdx.css';
+
+import React from 'react';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
+import rehypePrettyCode, { LineElement } from 'rehype-pretty-code';
+import rehypeSlug from 'rehype-slug';
+import rehypeAutolinkHeadings from 'rehype-autolink-headings';
+import remarkToc from 'remark-toc';
 
-import '../../../../styles/mdx.css';
 
 import { siteConfig } from '@/config/site';
 import { Separator } from '@/components/ui/separator';
 import { getAllProjectSlug, getProjectBySlug } from '@/lib/fetchmdx';
 import { CustomMDX } from '@/components/mdx-remote';
-import React from 'react';
-import rehypePrettyCode, { LineElement } from 'rehype-pretty-code';
-import rehypeSlug from 'rehype-slug';
-import rehypeAutolinkHeadings from 'rehype-autolink-headings';
-import remarkToc from 'remark-toc';
 import { ProjectNavigation } from '@/components/project/project-navigation';
 import { ProjectPageHeader } from '@/components/project/project-page-header';
 import { ProjectFooter } from '@/components/project/project-page-footer';

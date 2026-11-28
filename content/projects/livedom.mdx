@@ -1,0 +1,69 @@
+---
+title: "LiveDOM"
+description: "A lightweight browser extension for editing webpage content, styles, and markup directly in context."
+date: "2026-10-06"
+status: "Ongoing"
+tech: ["JavaScript", "HTML", "CSS", "Chrome Extension Manifest V3", "DOM APIs", "Shadow DOM"]
+featured: true
+readingTime: 4
+links:
+  - name: "Project Repository"
+    url: "https://github.com/Gingaaa/live-dom"
+    type: "github"
+---
+
+## Overview
+
+**LiveDOM** is an in-page visual web editor built as a browser extension. It lets developers and designers inspect and modify elements directly on a webpage without opening DevTools or taking up screen space with a persistent side panel.
+
+Instead of interrupting the page with a large editor, LiveDOM displays a compact floating micro-card beside the selected element. The controls appear when needed and disappear when the editing task is complete.
+
+## Editing Experience
+
+Hold **Alt** (or **Option** on macOS) and hover over an element to highlight it. Select the element to open its contextual editor.
+
+From the floating micro-card, users can:
+
+- Add or remove CSS classes using removable class chips.
+- Adjust font size and font weight with stepper controls.
+- Change text and background colors.
+- Edit visible text directly using `contentEditable`.
+- Expand an inline HTML editor, modify markup, and apply changes immediately.
+- Hide elements and restore them individually or all at once.
+- Navigate to the selected element's parent container.
+
+## Key Engineering Features
+
+### Shadow DOM Isolation
+
+LiveDOM mounts its extension interface inside an isolated Shadow DOM container. This keeps the editor's styles separate from the host webpage and prevents the page's CSS from unintentionally breaking the extension interface.
+
+### Contextual Floating UI
+
+The editor uses viewport-boundary detection to position its micro-card above, below, or inward from the selected element. This helps keep controls visible on smaller tablet and mobile-sized viewports without introducing a permanent sidebar.
+
+### Change Export
+
+The extension popup provides options to copy accumulated CSS changes or download the modified HTML page, making it easier to carry experiments beyond the current browser session.
+
+## Project Structure
+
+The codebase separates the page-injected editor from the extension popup:
+
+- `manifest.json` — Manifest V3 extension configuration.
+- `content/content.js` — DOM inspection, Shadow DOM setup, and interaction handlers.
+- `content/overlay.css` — styling for the floating editor.
+- `popup/` — popup interface, styling, messaging, and export logic.
+- `test-page/` — sample webpage for testing the editing workflow.
+
+## Installation and Testing
+
+1. Open the extensions page in Chrome, Edge, or Brave.
+2. Enable **Developer mode**.
+3. Select **Load unpacked** and choose the LiveDOM project folder.
+4. Open the included `test-page/index.html` file in a browser tab.
+5. Hold Alt/Option and hover over an element to begin editing.
+
+## Project Highlights
+
+LiveDOM explores a focused alternative to traditional browser inspection workflows: an element-level editor that stays close to the content being changed. It combines DOM manipulation, isolated extension UI, responsive positioning, and practical export features in a compact browser experience.
